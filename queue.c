@@ -18,7 +18,7 @@
  *     - enqueue()    : Insert a student's information into the queue.
  *     - dequeue()    : Remove a student's information from the queue.
  *     - print()      : Display all student's information in the queue.
- *     - initialize() : Reset the queue to an empty state.
+ *     - init() : Reset the queue to an empty state.
  *
  * Copyright (c) 2026 leezungzoo. All rights reserved.
  * ============================================================================ */
@@ -27,7 +27,7 @@
  # include <stdlib.h> 
  # include <string.h>
 
- # define MAX_SIZE 5 
+ # define MAX_SIZE 5 // 큐 사이즈 5, 큐가 full 이면, 최대 4개의 원소 입력 가능 
 
  # define ENQUEUE 1
  # define DEQUEUE 2 
@@ -131,7 +131,7 @@
  {
     if (q -> front == q -> rear) // front == rear면 공백 상태 
     {
-        fprintf(stderr, "큐가 공백 상태입니다. \n") ; 
+        fprintf(stderr, "Queue is empty. \n") ; 
         return NULL ; 
     }
     else 
@@ -175,7 +175,7 @@
  {
     if (q -> front == q -> rear) 
     {
-        fprintf(stderr, "큐가 공백 상태입니다. \n") ; 
+        fprintf(stderr, "Queue is empty. \n") ; 
         return ; 
     }
     else 

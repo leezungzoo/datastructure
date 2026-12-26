@@ -191,7 +191,7 @@ int main()
             printf("\n") ;
             printf("select number\n") ;
             printf("PUSH : 1, POP : 2\n") ;
-            printf("PRINT : 3, QUIT : 4, INITIOALIZATION : 5\n") ;
+            printf("PRINT : 3, QUIT : 4, INITIALIZE : 5\n") ;
             printf("\n============================================================================ \n") ;
             printf("\n");
             printf("select a number : ") ; 

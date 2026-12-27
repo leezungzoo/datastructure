@@ -48,7 +48,7 @@
     student arr[MAX_SIZE] ;
  } queuetype ; 
 
- queuetype *q ; 
+ queuetype *q ; // queuetype을 가리키는 포인터 q 
 
  /* ============================================================================
  * Function         : enqueue
@@ -63,21 +63,10 @@
  *      0           : Successfully inserted.
  *     -1           : Queue overflow (queue is full).
  *
- * Precondition     :
- *     - The queue must be initialized and in a valid state.
- *     - The student name must be a valid null-terminated string.
- *     - The student name must not exceed 29 bytes.
- *
- * Postcondition    :
- *     - On success, student information is inserted at rear.
- *     - On success, rear advances by one circular position.
- *     - On failure, the queue remains unchanged.
- *
  * Note             :
  *     One array position is reserved to distinguish between
  *     the empty and full states of the circular queue.
  *
- * Side Effects     : Modifies the queue array and rear on success.
  * Time Complexity  : O(1)
  * Space Complexity : O(1)
  * ============================================================================ */
@@ -110,19 +99,11 @@
  *     - student *  : Pointer to the removed student information.
  *     - NULL       : Queue underflow (queue is empty).
  *
- * Precondition     :
- *     - The queue must be initialized and in a valid state.
- *
- * Postcondition    :
- *     - On success, front advances by one circular position.
- *     - On failure, the queue remains unchanged.
- *
  * Note             :
  *     The returned pointer refers to the internal queue array.
  *     Its contents may be overwritten by a subsequent enqueue().
  *     The removed data is not physically erased from the array.
  *
- * Side Effects     : Modifies front on success.
  * Time Complexity  : O(1)
  * Space Complexity : O(1)
  * ============================================================================ */
@@ -152,20 +133,9 @@
  *
  * Return Value     : None.
  *
- * Precondition     :
- *     - The queue must be initialized and in a valid state.
- *
- * Postcondition    :
- *     - All student information is displayed from front to rear.
- *     - The queue remains unchanged.
- *
  * Note             :
  *     Traverses the circular queue from front to the position
  *     immediately before rear using the modulo operator.
- *
- * Side Effects     :
- *     - Outputs student information to standard output.
- *     - Outputs an error message if the queue is empty.
  *
  * Time Complexity  : O(n), where n is the number of stored students.
  * Space Complexity : O(1)
@@ -197,20 +167,10 @@
  *
  * Return Value     : None.
  *
- * Precondition     :
- *     - Memory for the queue must be allocated.
- *     - The queue pointer must not be NULL.
- *
- * Postcondition    :
- *     - front is set to 0.
- *     - rear is set to 0.
- *     - The queue becomes logically empty.
- *
  * Note             :
  *     Existing student information is not physically erased
  *     from the array.
  *
- * Side Effects     : Modifies front and rear.
  * Time Complexity  : O(1)
  * Space Complexity : O(1)
  * ============================================================================ */

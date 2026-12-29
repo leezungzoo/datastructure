@@ -1,268 +1,212 @@
- /* ============================================================================
- * Author      : leezungzoo
- * Affiliation : Chungbuk National University
- * Department  : Department of Software
- * Date        : 2026-12-26
- * Version     : 1.0
- *
- * Description :
- *     Implements an array based queue to manage student information
- *     using the FIFO (First In, First Out) principle.
+/* ===========================================================================================================================
+ * File Name      : Queue functions
+ * Programmed by  : Jungjoo Lee
+ * Date           : 2026-12-26
  *
  * Data Structure :
  *     - Student ID   : Integer
  *     - Student Name : Character array
  *     - Queue Size   : 5
  *
- * Functions :
+ * Included Functions :
  *     - enqueue()    : Insert a student's information into the queue.
  *     - dequeue()    : Remove a student's information from the queue.
  *     - print()      : Display all student's information in the queue.
- *     - init() : Reset the queue to an empty state.
+ *     - init()       : Reset the queue to an empty state.
  *
- * Copyright (c) 2026 leezungzoo. All rights reserved.
- * ============================================================================ */
-
+ * Copyright (c) 2026 Jungjoo Lee. All rights reserved. 
+ * Department of Software, Chungbuk National University.
+ * =========================================================================================================================== */
  # include <stdio.h>
  # include <stdlib.h> 
  # include <string.h>
 
- # define MAX_SIZE 5 // 큐 사이즈 5, 큐가 full 이면, 최대 4개의 원소 입력 가능 
-
+ # define MAX_SIZE 5 // 큐 사이즈 5, 큐가 full 이면, 최대 4개의 원소 입력 가능하다.
  # define ENQUEUE 1
  # define DEQUEUE 2 
  # define PRINT 3 
  # define QUIT 4
  # define INIT 5 
 
- typedef struct student_node 
+ # define OVERFLOW -1
+ # define UNDERFLOW -2
+ # define OK 0
+
+ typedef struct student
  {
-    int id ; 
-    char name[30] ; 
- } student ; 
+    int id; 
+    char name[30]; 
+ } STUDENT; 
 
  typedef struct circularqueue 
  {
-    int front ; 
-    int rear ;
-    student arr[MAX_SIZE] ;
- } queuetype ; 
+    int front; 
+    int rear;
+    STUDENT arr[MAX_SIZE];
+ } CIRCULARQUEUE; 
 
- queuetype *q ; // queuetype을 가리키는 포인터 q 
+ CIRCULARQUEUE *q; // q는 circularqueue를 가리키는 포인터이다. 
 
- /* ============================================================================
- * Function         : enqueue
- * Description      : Insert student information into the circular queue.
- * Interface        : int enqueue(int id, char name[])
- *
- * Parameters       :
- *     - id         : Student ID.
- *     - name       : Student name.
- *
- * Return Value     :
- *      0           : Successfully inserted.
- *     -1           : Queue overflow (queue is full).
- *
- * Note             :
- *     One array position is reserved to distinguish between
- *     the empty and full states of the circular queue.
- *
- * Time Complexity  : O(1)
- * Space Complexity : O(1)
- * ============================================================================ */
-
+/* ===========================================================================================================================
+ * Interface        : int enqueue(int id, char name[]) 
+ *                        id = 학번; 
+ *                        name = 성명  
+ * Function         : Insert an element into the circular queue.
+ * Return Value     :     
+ *      OK = Successfully inserted.
+ *      OVERFLOW = Stack overflow.
+ * =========================================================================================================================== */
  int enqueue(int id, char name[])
  {
-    if(q -> front == (q -> rear + 1) % MAX_SIZE) // front == rear + 1 면 큐 포화 상태 
+    if(q -> front == (q -> rear + 1) % MAX_SIZE) // Check the queue overflow. 
     {
-        fprintf(stderr, "Queue is full. \n") ; 
-        return -1 ; 
+        printf("Queue is full. \n"); 
+        return OVERFLOW; 
     }
     else 
     {
-        q -> arr[q -> rear].id = id ; 
-        strcpy(q -> arr[q -> rear].name, name) ; 
-        q -> rear = (q -> rear + 1) % MAX_SIZE ; 
+        q -> arr[q -> rear].id = id; 
+        strcpy(q -> arr[q -> rear].name, name); // rear은 원소의 입력값을 받는다. 
+        q -> rear = (q -> rear + 1) % MAX_SIZE; // 다음 원소를 받기 위해 rear의 위치를 한칸 이동시킨다. 
         
-        return 0 ; 
+        return OK; 
     }
  }
 
- /* ============================================================================
- * Function         : dequeue
- * Description      : Remove student information from the front of the queue.
- * Interface        : student *dequeue()
- *
- * Parameters       : None.
- *
- * Return Value     :
- *     - student *  : Pointer to the removed student information.
- *     - NULL       : Queue underflow (queue is empty).
- *
- * Note             :
- *     The returned pointer refers to the internal queue array.
- *     Its contents may be overwritten by a subsequent enqueue().
- *     The removed data is not physically erased from the array.
- *
- * Time Complexity  : O(1)
- * Space Complexity : O(1)
- * ============================================================================ */
-
- student *dequeue() 
+/* ===========================================================================================================================
+ * Interface        : Stuent *dequeue() 
+ * Function         : Delete an element from the circular queue.
+ * Return Value     :     
+ *      NULL = Stack underflow. 
+ *     result = Removed student elements.
+ * =========================================================================================================================== */
+ STUDENT *dequeue() 
  {
-    if (q -> front == q -> rear) // front == rear면 공백 상태 
+    if (q -> front == q -> rear) // Queue underflow 
     {
-        fprintf(stderr, "Queue is empty. \n") ; 
-        return NULL ; 
+        printf("Queue is empty. \n"); 
+        return NULL; 
     }
     else 
     {
-        student *result = &q -> arr[q -> front] ; 
-        q -> front = (q -> front + 1) % MAX_SIZE ; 
-
-        return result ; 
+        STUDENT *result = &q -> arr[q -> front]; // result는 Circular queue의 front를 가리키는 포인터다. 
+        q -> front = (q -> front + 1) % MAX_SIZE; // front를 한 칸 옮겨서 원소를 출력한다.  
+        return result; 
     } 
  }
 
- /* ============================================================================
- * Function         : print
- * Description      : Display all student information in FIFO order.
- * Interface        : void print()
- *
- * Parameters       : None.
- *
- * Return Value     : None.
- *
- * Note             :
- *     Traverses the circular queue from front to the position
- *     immediately before rear using the modulo operator.
- *
- * Time Complexity  : O(n), where n is the number of stored students.
- * Space Complexity : O(1)
- * ============================================================================ */
-
- void print() 
+/* ===========================================================================================================================
+ * Interface        : int print() 
+ * Function         : Display all elements in the stack.
+ * Return Value     :     
+ *      OK = Successfully inserted.
+ *      OVERFLOW = Queue overflowed.
+ * =========================================================================================================================== */
+ int print() 
  {
     if (q -> front == q -> rear) 
     {
-        fprintf(stderr, "Queue is empty. \n") ; 
-        return ; 
+        printf("Queue is empty.\n"); 
+        return UNDERFLOW; 
     }
     else 
     {
-        for (int i = q -> front; i != q ->rear ; i = (i+1) % MAX_SIZE)
+        for (int i = q -> front; i != q ->rear ; i = (i+1) % MAX_SIZE) // front가 rear를 만날때까지 이동한다.  
         {
-            printf("%d , %s | ", q -> arr[i].id, q -> arr [i].name) ; 
+            printf("%d , %s | ", q -> arr[i].id, q -> arr [i].name); 
         }
+
+        return OK;
     }
  }
 
- /* ============================================================================
- * Function         : init
- * Description      : Initialize the circular queue to an empty state.
- * Interface        : void init(queuetype *q)
- *
- * Parameters       :
- *     - q          : Pointer to the circular queue.
- *
- * Return Value     : None.
- *
- * Note             :
- *     Existing student information is not physically erased
- *     from the array.
- *
- * Time Complexity  : O(1)
- * Space Complexity : O(1)
- * ============================================================================ */
-
- void init(queuetype *q) 
+/* ===========================================================================================================================
+ * Interface        : void init() 
+ * Function         : Initialize queue. 
+ * Return Value     : None
+ * =========================================================================================================================== */
+ void init(CIRCULARQUEUE *q) 
  {
-    q -> front = q -> rear = 0 ; 
+    q -> front = q -> rear = 0; // front와 rear의 값을 0을 넣어서 초기화한다. 
  }
-
 
  int main() 
 {
-    q = (queuetype *)malloc(sizeof(queuetype));
+    q = (CIRCULARQUEUE *)malloc(sizeof(CIRCULARQUEUE));
     init(q);
-    int select_num = 0 ; 
-
+    int select_num = 0; 
     do
     {
         printf("\n============================================================================ \n") ; 
-        printf("\n") ;
-        printf("select number\n") ;
-        printf("ENQUEUE : 1, DEQUEUE : 2\n") ;
-        printf("PRINT : 3, QUIT : 4, INIT: 5\n") ;
+        printf("\n");
+        printf("select number\n");
+        printf("ENQUEUE : 1, DEQUEUE : 2\n");
+        printf("PRINT : 3, QUIT : 4, INIT: 5\n");
         printf("\n============================================================================ \n") ;
         printf("\n");
-        printf("select a number : ") ; 
-        scanf("%d", &select_num) ;
+        printf("select a number : "); 
+        scanf("%d", &select_num);
         printf("\n");
 
-        
         switch(select_num) 
         {
             case ENQUEUE :
             {
-                int id ; 
-                char name[30] ; 
+                int id; 
+                char name[30];
 
-                printf ("Input student id : ") ; 
+                printf ("Input student id : "); 
                 while (scanf("%d", &id) == 0)
                 {
-                    printf("Input is wrong!\nPlease enter another number :") ;
+                    printf("Input is wrong!\nPlease enter another number :");
                     while (getchar()!='\n')
                     ;
                 }
-                printf("Input student name : ") ; 
-                scanf("%18s", name) ; // 한국어는 3바이트씩 할당 (5글자 학생 이름이 있는 경우를 생각해서)
+                printf("Input student name : "); 
+                scanf("%18s", name); 
 
-                int ch ; 
+                int ch; 
 
-                while ((ch = getchar()) != '\n' && ch != EOF) // 개행과 EOF 나올 때까지 입력버퍼의 문자 제거
+                while ((ch = getchar()) != '\n' && ch != EOF) // 개행과 EOF 나올 때까지 입력버퍼의 문자 제거한다.
                 ;
 
-                if (enqueue(id, name) == -1 ) // 함수 queue가 가득 찼을 때 
+                if (enqueue(id, name) == -1 ) 
                 {
-                    printf("enqueue is full\n") ; 
+                    printf("enqueue is full\n"); 
                 }
                 else 
                 {
-                    printf("enqueue on the queue\n") ;
+                    printf("enqueue on the queue\n");
                 }
-                break ; 
+                break; 
             }
 
             case DEQUEUE : 
             {
-            student *result = dequeue() ; 
-            if (result != NULL) // dequeue가 NULL이 아니라면 
-            {
-                printf("%d, %s", result -> id, result -> name) ; 
+                STUDENT *result = dequeue();
+                if (result != NULL) 
+                {
+                    printf("%d, %s", result -> id, result -> name); 
+                }
             }
-                break ; 
-            }
+
             case PRINT :
             {
-                print() ; 
-                break;
+                print(); 
             }
+
             case QUIT : 
             {
-                break ;
+                break;
             }
+
             case INIT : 
             {
-                init(q) ; 
-                break ; 
+                init(q); 
             }
         }
         
     } while (select_num != QUIT);
 
-    free(q) ; 
-
-    return 0 ; 
-
+    free(q); 
  }
